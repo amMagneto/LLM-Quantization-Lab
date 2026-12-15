@@ -1,0 +1,25 @@
+variant,kv_type_k,kv_type_v,ctx,kind,decode_tok_s,cv,ppl,mem_process_peak_mb,status,fa_active,notes
+f16,f16,f16,512,decode,3.971694,0.039290791284524944,,3040.92578125,ok,True,reps=3; depth=512; llama-bench clears/restores KV per rep; explicit -fa on; flash_attention_active=True
+f16,f16,f16,512,ppl,,,9.1471,3088.2265625,ok,True,KV quality at ctx=512; chunks=2; explicit -fa on; flash_attention_active=True
+f16,f16,f16,4096,decode,2.333529,0.688651394518774,,3241.109375,ok,True,reps=3; depth=4096; llama-bench clears/restores KV per rep; explicit -fa on; flash_attention_active=True
+f16,f16,f16,4096,ppl,,,10.0321,3465.06640625,ok,True,KV quality at ctx=4096; chunks=1; explicit -fa on; flash_attention_active=True
+f16,q4_0,q4_0,512,decode,2.694179,0.11822005887507846,,3042.65625,failed,True,reps=3; depth=512; llama-bench clears/restores KV per rep; explicit -fa on; flash_attention_active=True; quantized V numerically broken: KV PPL 1751.1 (>100); rc=0; see logs\kv\f16_q4_0_512_decode.log
+f16,q4_0,q4_0,512,ppl,,,1751.0867,3229.78125,failed,True,KV quality at ctx=512; chunks=2; explicit -fa on; flash_attention_active=True; implausible KV PPL (>100): quantized V numerically broken on this CPU backend; rc=0; see logs\kv\f16_q4_0_512_ppl_c2.log
+f16,q4_0,q4_0,4096,decode,4.343137,0.21898388192681925,,3077.546875,failed,True,reps=3; depth=4096; llama-bench clears/restores KV per rep; explicit -fa on; flash_attention_active=True; quantized V numerically broken: KV PPL 1751.1 (>100); rc=0; see logs\kv\f16_q4_0_4096_decode.log
+f16,q4_0,q4_0,4096,ppl,,,4924.7445,3136.62109375,failed,True,KV quality at ctx=4096; chunks=1; explicit -fa on; flash_attention_active=True; implausible KV PPL (>100): quantized V numerically broken on this CPU backend; rc=0; see logs\kv\f16_q4_0_4096_ppl_c1.log
+f16,q8_0,q8_0,512,decode,1.89165,0.9065937144820659,,2965.74609375,ok,True,reps=3; depth=512; llama-bench clears/restores KV per rep; explicit -fa on; flash_attention_active=True
+f16,q8_0,q8_0,512,ppl,,,9.1448,3149.05859375,ok,True,KV quality at ctx=512; chunks=2; explicit -fa on; flash_attention_active=True
+f16,q8_0,q8_0,4096,decode,1.881718,0.1567131738124416,,3070.6171875,ok,True,reps=3; depth=4096; llama-bench clears/restores KV per rep; explicit -fa on; flash_attention_active=True
+f16,q8_0,q8_0,4096,ppl,,,10.0488,3304.5390625,ok,True,KV quality at ctx=4096; chunks=1; explicit -fa on; flash_attention_active=True
+q4_k_m,f16,f16,512,decode,16.583259,0.08571849477837859,,1698.015625,ok,True,reps=3; depth=512; llama-bench clears/restores KV per rep; explicit -fa on; flash_attention_active=True
+q4_k_m,f16,f16,512,ppl,,,9.3848,1944.46875,ok,True,KV quality at ctx=512; chunks=2; explicit -fa on; flash_attention_active=True
+q4_k_m,f16,f16,4096,decode,14.118854,0.11569727968006469,,1797.48828125,ok,True,reps=3; depth=4096; llama-bench clears/restores KV per rep; explicit -fa on; flash_attention_active=True
+q4_k_m,f16,f16,4096,ppl,,,10.5306,2985.33984375,ok,True,KV quality at ctx=4096; chunks=1; explicit -fa on; flash_attention_active=True
+q4_k_m,q4_0,q4_0,512,decode,20.360407,0.07028557926175052,,1686.05078125,failed,True,reps=3; depth=512; llama-bench clears/restores KV per rep; explicit -fa on; flash_attention_active=True; quantized V numerically broken: KV PPL 4988.6 (>100); rc=0; see logs\kv\q4_k_m_q4_0_512_decode.log
+q4_k_m,q4_0,q4_0,512,ppl,,,1774.7476,1937.92578125,failed,True,KV quality at ctx=512; chunks=2; explicit -fa on; flash_attention_active=True; implausible KV PPL (>100): quantized V numerically broken on this CPU backend; rc=0; see logs\kv\q4_k_m_q4_0_512_ppl_c2.log
+q4_k_m,q4_0,q4_0,4096,decode,13.668964,0.050758711486839816,,1713.96875,failed,True,reps=3; depth=4096; llama-bench clears/restores KV per rep; explicit -fa on; flash_attention_active=True; quantized V numerically broken: KV PPL 4988.6 (>100); rc=0; see logs\kv\q4_k_m_q4_0_4096_decode.log
+q4_k_m,q4_0,q4_0,4096,ppl,,,4988.5777,1842.15234375,failed,True,KV quality at ctx=4096; chunks=1; explicit -fa on; flash_attention_active=True; implausible KV PPL (>100): quantized V numerically broken on this CPU backend; rc=0; see logs\kv\q4_k_m_q4_0_4096_ppl_c1.log
+q4_k_m,q8_0,q8_0,512,decode,19.019133,0.13132580754338277,,1689.4453125,ok,True,reps=3; depth=512; llama-bench clears/restores KV per rep; explicit -fa on; flash_attention_active=True
+q4_k_m,q8_0,q8_0,512,ppl,,,9.3547,1941.58984375,ok,True,KV quality at ctx=512; chunks=2; explicit -fa on; flash_attention_active=True
+q4_k_m,q8_0,q8_0,4096,decode,16.668323,0.023083725939316152,,1744.89453125,ok,True,reps=3; depth=4096; llama-bench clears/restores KV per rep; explicit -fa on; flash_attention_active=True
+q4_k_m,q8_0,q8_0,4096,ppl,,,10.5479,2307.7890625,ok,True,KV quality at ctx=4096; chunks=1; explicit -fa on; flash_attention_active=True

@@ -1,0 +1,12 @@
+.venv/
+models/
+vendor/llama.cpp/
+vendor/llama.cpp-src/
+vendor/downloads/
+logs/
+data/*.zip
+data/wikitext-2-raw/wiki.train.raw
+data/wikitext-2-raw/wiki.valid.raw
+results/raw/*.bin
+__pycache__/
+*.pyc

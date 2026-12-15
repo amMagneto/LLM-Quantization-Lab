@@ -1,0 +1,36 @@
+CMD: C:\Users\Asim\Desktop\QuantBench\quantlab\vendor\llama.cpp\llama-cli.exe -m C:\Users\Asim\Desktop\QuantBench\quantlab\models\gguf\qwen2.5-1.5b-instruct-q4_k_m.gguf -p The capital of France is -n 32 -c 512 -t 6 -s 1234 --temp 0 --top-k 1 --no-warmup --no-display-prompt -fa auto
+
+
+
+Loading model... 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b13171-88405c1af
+model      : C:\Users\Asim\Desktop\QuantBench\quantlab\models\gguf\qwen2.5-1.5b-instruct-q4_k_m.gguf
+ftype      : Q4_K - Medium
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> The capital of France is
+Paris.
+
+[ Prompt: 134.4 t/s | Generation: 15.2 t/s ]
+
+> 
+
+Exiting...

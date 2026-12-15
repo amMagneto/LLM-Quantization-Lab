@@ -1,0 +1,105 @@
+# Single source of truth for the QuantLab benchmark.
+# All paths are relative to the repo root; no absolute paths in scripts.
+
+model:
+  hf_id: Qwen/Qwen2.5-1.5B-Instruct
+  hf_dir: models/hf/Qwen2.5-1.5B-Instruct
+  f16_gguf: models/gguf/qwen2.5-1.5b-instruct-f16.gguf
+  n_params: null   # filled from GGUF metadata by make.py variants
+
+llama_cpp:
+  release: b13171
+  bin_dir: vendor/llama.cpp
+  source_dir: vendor/llama.cpp-src/llama.cpp-b13171
+  binaries:
+    bench: llama-bench.exe
+    cli: llama-cli.exe
+    quantize: llama-quantize.exe
+    perplexity: llama-perplexity.exe
+
+variants:
+  - name: f16
+    engine: llama.cpp
+    quant: F16
+    path: models/gguf/qwen2.5-1.5b-instruct-f16.gguf
+    nominal_bits: 16
+  - name: q8_0
+    engine: llama.cpp
+    quant: Q8_0
+    path: models/gguf/qwen2.5-1.5b-instruct-q8_0.gguf
+    nominal_bits: 8
+  - name: q5_k_m
+    engine: llama.cpp
+    quant: Q5_K_M
+    path: models/gguf/qwen2.5-1.5b-instruct-q5_k_m.gguf
+    nominal_bits: 5
+  - name: q4_k_m
+    engine: llama.cpp
+    quant: Q4_K_M
+    path: models/gguf/qwen2.5-1.5b-instruct-q4_k_m.gguf
+    nominal_bits: 4
+  - name: q3_k_m
+    engine: llama.cpp
+    quant: Q3_K_M
+    path: models/gguf/qwen2.5-1.5b-instruct-q3_k_m.gguf
+    nominal_bits: 3
+  - name: q2_k
+    engine: llama.cpp
+    quant: Q2_K
+    path: models/gguf/qwen2.5-1.5b-instruct-q2_k.gguf
+    nominal_bits: 2
+
+hf_baseline:
+  enabled: auto          # auto = run only if BF16 fits and is fast enough
+  name: hf_bf16
+  dtype: bfloat16
+  path: models/hf/Qwen2.5-1.5B-Instruct
+  max_projected_minutes: 30
+  min_free_gb: 4.0       # BF16 weights plus runtime headroom
+
+bench:
+  prompt_lens: [128, 512, 2048]
+  decode_tokens: 256
+  reps: 3                # reduced from 5 to fit the 4h cap; medians are outlier-resistant
+  warmup: 5              # HF warmup runs
+  hf_reps: 10            # HF timed runs
+  seed: 1234
+  batch_size: 2048
+  ubatch_size: 512
+  threads_candidates: [4, 6, 12]
+  verify_threads_with: q4_k_m
+  kv_contexts: [512, 4096]
+  kv_types: [f16, q8_0, q4_0]
+  kv_weights: [f16, q4_k_m]
+  kv_reps: 3
+  kv_decode_tokens: 128
+  kv_ppl_chunks: 2
+
+quality:
+  ctx: 2048
+  chunks: 6             # shared by all variants; cut from 40 to fit the 4h cap             # reduced before launch if the time projection requires it
+  kl: true
+  tasks: [hellaswag]
+  task_questions: 200
+  task_variants: [f16, q4_k_m]
+  task_min_minutes_left: 40
+
+roofline:
+  bandwidth_array_mb: 64
+  bandwidth_repeats: 5
+  kv_element_bits: 16    # main decode runs use f16 KV
+
+budget:
+  total_minutes: 240
+  allocations:
+    setup: 15
+    variants: 20
+    sanity: 5
+    threads: 10
+    speed: 35
+    quality: 60
+    tasks: 25
+    kv: 30
+    roofline: 10
+    report: 10
+    slack: 20

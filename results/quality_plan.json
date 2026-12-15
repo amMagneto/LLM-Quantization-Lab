@@ -1,0 +1,9 @@
+{
+  "chunks": 6,
+  "ctx": 2048,
+  "probe_seconds": 17.185,
+  "projected_minutes": 11.616525,
+  "budget_minutes": 46.707758283333334,
+  "kl_base_bytes": 1865239992,
+  "created": "2026-12-14T16:09:38.658772+00:00"
+}

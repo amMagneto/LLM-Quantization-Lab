@@ -1,0 +1,16 @@
+# Windows CPU-only environment. Versions pinned to what was verified in ENV.md.
+numpy==1.26.4
+torch==2.13.0
+transformers==5.6.1
+huggingface_hub==1.11.0
+safetensors==0.7.0
+protobuf==4.25.9
+PyYAML==6.0.2
+psutil==6.0.0
+matplotlib==3.8.0
+pandas==2.2.1
+sentencepiece==0.2.3
+
+# GGUF conversion uses the gguf-py package vendored with llama.cpp b13171:
+#   set PYTHONPATH=vendor/llama.cpp-src/llama.cpp-b13171/gguf-py
+# It is intentionally not installed from PyPI to keep it matched to the pin.

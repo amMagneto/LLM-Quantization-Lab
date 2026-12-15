@@ -1,0 +1,2 @@
+{"ts": "2026-12-15T03:50:12.673026+00:00", "variant": "q4_k_m", "ref_variant": "f16", "n_common": 200, "f16_correct_quant_wrong": 6, "f16_wrong_quant_correct": 4, "flip_rate": 0.05}
+{"ts": "2026-12-15T05:15:27.317282+00:00", "variant": "q4_k_m", "ref_variant": "f16", "n_common": 200, "f16_correct_quant_wrong": 6, "f16_wrong_quant_correct": 4, "flip_rate": 0.05}

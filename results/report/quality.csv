@@ -1,0 +1,7 @@
+variant,chunks,ppl,kl_mean,top1_agree,status,mem_process_peak_mb
+f16,"chunks=6; ctx=2048; corpus=data/wikitext-2-raw/wiki.test.raw; deterministic eval, no sampling; saved KL base f16_kl_base.bin (1.74 GB); reference run: KL vs itself is zero by construction",8.4277,0.0,100.0,ok,3217.90234375
+q2_k,"chunks=6; ctx=2048; corpus=data/wikitext-2-raw/wiki.test.raw; deterministic eval, no sampling; KL vs f16_kl_base.bin",21.649,0.945482,55.262,ok,1908.0390625
+q3_k_m,"chunks=6; ctx=2048; corpus=data/wikitext-2-raw/wiki.test.raw; deterministic eval, no sampling; KL vs f16_kl_base.bin",10.102,0.170672,78.706,ok,2104.14453125
+q4_k_m,"chunks=6; ctx=2048; corpus=data/wikitext-2-raw/wiki.test.raw; deterministic eval, no sampling; KL vs f16_kl_base.bin",8.8506,0.050359,88.123,ok,2332.32421875
+q5_k_m,"chunks=6; ctx=2048; corpus=data/wikitext-2-raw/wiki.test.raw; deterministic eval, no sampling; KL vs f16_kl_base.bin",8.5497,0.019498,92.196,ok,2340.0625
+q8_0,"chunks=6; ctx=2048; corpus=data/wikitext-2-raw/wiki.test.raw; deterministic eval, no sampling; KL vs f16_kl_base.bin",8.451,0.001778,97.198,ok,2830.421875

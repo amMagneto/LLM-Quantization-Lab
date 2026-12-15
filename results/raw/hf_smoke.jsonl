@@ -1,0 +1,2 @@
+{"ts": "2026-12-14T13:45:36.980667+00:00", "variant": "hf_bf16", "status": "failed", "notes": "skipped: only 0.67 GB RAM free, BF16 needs about 4.0 GB"}
+{"ts": "2026-12-15T11:05:57.586621+00:00", "variant": "hf_bf16", "status": "failed", "notes": "skipped: only 2.63 GB RAM free, BF16 needs about 4.0 GB"}

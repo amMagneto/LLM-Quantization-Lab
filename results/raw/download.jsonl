@@ -1,0 +1,2 @@
+{"ts": "2026-12-15T11:04:04.356227+00:00", "hf_id": "Qwen/Qwen2.5-1.5B-Instruct", "dir": "models\\hf\\Qwen2.5-1.5B-Instruct", "file_bytes": 4829161722, "safetensors": ["model.safetensors"], "status": "ok", "notes": "already present; download skipped"}
+{"ts": "2026-12-15T11:06:04.399473+00:00", "hf_id": "Qwen/Qwen2.5-1.5B-Instruct", "dir": "models\\hf\\Qwen2.5-1.5B-Instruct", "file_bytes": 4829161722, "safetensors": ["model.safetensors"], "status": "ok", "notes": "already present; download skipped"}
