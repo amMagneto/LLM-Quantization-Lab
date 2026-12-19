@@ -1,4 +1,6 @@
-# QuantLab: Qwen2.5-1.5B quantization on a CPU-only laptop
+# QuantLab: Qwen2.5-1.5B quantization
+<img width="236" height="157" alt="Why no one can agree on what quantum physics_" src="https://github.com/user-attachments/assets/5c68824b-6984-4ac0-bfe8-c0146431e4f0" />
+
 
 Reproducible comparison of llama.cpp GGUF quantizations of
 Qwen2.5-1.5B-Instruct on size, memory, latency, and quality, plus a KV-cache
